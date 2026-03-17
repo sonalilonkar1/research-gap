@@ -273,16 +273,21 @@ if run_clicked:
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     st.success(f"Completed at {timestamp}")
 
-    metrics = st.columns(4)
+    metrics = st.columns(3)
     metrics[0].metric("Papers analyzed", f"{len(run_result['papers'])}")
     metrics[1].metric("Subtopics", f"{len(subtopic_rows)}")
     growing = sum(1 for r in subtopic_rows if r["trend"] == "growing")
     metrics[2].metric("Growing subtopics", f"{growing}")
+
     if subtopic_rows:
         top_gap = max(subtopic_rows, key=lambda r: r["gap_score"])
-        metrics[3].metric("Top gap signal", top_gap["subtopic"])
+        st.info(
+            "Top gap signal: "
+            f"{top_gap['subtopic']} "
+            f"(gap score {top_gap['gap_score']:.2f}, trend: {top_gap['trend']})"
+        )
     else:
-        metrics[3].metric("Top gap signal", "n/a")
+        st.info("Top gap signal: n/a")
 
     tab_visuals, tab_report, tab_logs = st.tabs([
         "Visual Reports",
