@@ -2,4 +2,4 @@
 .venv/
 __pycache__/
 *.pyc
-gap_report_*.md
+reports/*.md

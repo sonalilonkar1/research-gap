@@ -406,7 +406,9 @@ def run_paper_gap_pipeline(
 
     # ── Persist report
     safe = topic.replace(" ", "_").replace("/", "-")[:50]
-    out_path = f"gap_report_{safe}.md"
+    reports_dir = "reports"
+    os.makedirs(reports_dir, exist_ok=True)
+    out_path = os.path.join(reports_dir, f"gap_report_{safe}.md")
     with open(out_path, "w", encoding="utf-8") as fh:
         fh.write(f"# PaperGap Report: {topic}\n\n")
         fh.write(
